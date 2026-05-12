@@ -1,0 +1,16 @@
+{
+  "name": "urban-waste-management-system",
+  "version": "1.0.0",
+  "description": "Local college project website for reporting waste dumps and estimating dump weight from uploaded photos.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "waste-management",
+    "college-project",
+    "local-web-app"
+  ],
+  "author": "",
+  "license": "MIT"
+}

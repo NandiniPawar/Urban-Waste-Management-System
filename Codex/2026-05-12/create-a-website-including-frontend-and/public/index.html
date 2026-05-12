@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Waste Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">City sanitation reporting portal</p>
+        <h1>Urban Waste Management System</h1>
+      </div>
+      <a class="nav-action" href="#records">View Local Records</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="status-pill">Local demo system</p>
+          <h2>Report waste dumps and get an instant weight estimate.</h2>
+          <p>
+            Citizens can submit location details, contact information, and a photo. The report is saved on this PC for review by the project team.
+          </p>
+        </div>
+        <div class="metrics" aria-label="Project metrics">
+          <div>
+            <strong id="metricReports">0</strong>
+            <span>Reports saved</span>
+          </div>
+          <div>
+            <strong id="metricWeight">0 kg</strong>
+            <span>Total estimated waste</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="reportForm" class="report-form">
+          <div class="section-heading">
+            <p class="eyebrow">Customer Form</p>
+            <h2>Submit Waste Dump Report</h2>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Full Name
+              <input name="name" type="text" placeholder="Enter your name" required />
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" placeholder="name@example.com" required />
+            </label>
+            <label>
+              Phone Number
+              <input name="phone" type="tel" placeholder="10-digit phone number" pattern="[0-9+\-\s]{8,15}" required />
+            </label>
+            <label>
+              Nearby Landmark
+              <input name="landmark" type="text" placeholder="School, park, shop, street corner" />
+            </label>
+            <label class="wide">
+              Address / Area
+              <textarea name="address" rows="3" placeholder="House no., street, locality, city" required></textarea>
+            </label>
+            <label>
+              Waste Type
+              <select name="wasteType">
+                <option>Mixed waste</option>
+                <option>Plastic waste</option>
+                <option>Organic waste</option>
+                <option>Construction debris</option>
+                <option>Metal / scrap</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>
+              Urgency
+              <select name="urgency">
+                <option>Normal</option>
+                <option>Needs attention soon</option>
+                <option>Health risk</option>
+                <option>Blocking road</option>
+              </select>
+            </label>
+            <label class="wide">
+              Notes
+              <textarea name="notes" rows="3" placeholder="Mention smell, drainage blockage, road obstruction, or any other detail"></textarea>
+            </label>
+          </div>
+
+          <div class="upload-panel">
+            <label class="upload-box" for="wasteImage">
+              <input id="wasteImage" name="wasteImage" type="file" accept="image/*" required />
+              <span>Upload waste dump photo</span>
+              <small>JPG, PNG, or WebP up to 15 MB</small>
+            </label>
+            <div class="preview-wrap">
+              <img id="previewImage" alt="Waste dump preview" />
+              <div id="emptyPreview">Image preview will appear here</div>
+            </div>
+            <div class="estimate-card">
+              <p>Estimated Dump Weight</p>
+              <strong id="weightEstimate">0 kg</strong>
+              <span id="estimateDetails">Upload an image to calculate an estimate.</span>
+            </div>
+          </div>
+
+          <input id="estimatedWeightKg" name="estimatedWeightKg" type="hidden" value="" />
+
+          <div class="form-actions">
+            <button type="reset" class="secondary">Clear</button>
+            <button type="submit">Submit Report</button>
+          </div>
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+
+        <aside class="admin-panel" id="records">
+          <div class="section-heading">
+            <p class="eyebrow">Local Admin View</p>
+            <h2>Saved Reports</h2>
+          </div>
+          <div class="admin-note">
+            Data is stored in <strong>data/submissions.json</strong> and photos are stored in <strong>data/uploads</strong>.
+          </div>
+          <div id="recordsList" class="records-list"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

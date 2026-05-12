@@ -1,0 +1,17 @@
+[
+  {
+    "id": "0b711997-244f-491e-b082-bd60e1a74ca1",
+    "submittedAt": "2026-05-12T08:37:49.024Z",
+    "name": "ABC",
+    "address": "A-100, Wellington Street",
+    "email": "abc@email.com",
+    "phone": "1234569870",
+    "landmark": "Candy Shop",
+    "wasteType": "Mixed waste",
+    "notes": "Please clear this dump asap.",
+    "estimatedWeightKg": 50,
+    "urgency": "Blocking road",
+    "imageOriginalName": "970e46bf4c0f8431ab110305b9cd3ce9.jpg",
+    "imageStoredName": "1778575069018-742686cc9c.jpg"
+  }
+]
